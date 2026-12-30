@@ -1,0 +1,151 @@
+/* 1. Colours, saved once as variables */
+:root {
+  --bg: #eef2f1;
+  --card: #ffffff;
+  --text: #16302b;
+  --accent: #3112ce;
+}
+
+/* 2. Dark colours, used when body has the class "dark" */
+body.dark {
+  --bg: #0f1a19;
+  --card: #1a2b29;
+  --text: #e6f1ef;
+  --accent: #5eead4;
+}
+
+/* 3. The whole page */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 4. Top bar: title on the left, button on the right */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto 32px;
+}
+
+button {
+  padding: 10px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* 5. The card grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--card);
+  text-align: center;
+}
+
+.card-image {
+  font-size: 72px;
+}
+
+.price {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* 6. Hover: the card lifts up */
+.card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeIn 0.8s ease backwards;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* 7. Fade-in: start invisible and slightly lower */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 8. Cards appear one after another */
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.4s; }
+
+/* 9. Smooth theme change */
+body,
+.card {
+  transition: background-color 0.4s, color 0.4s, transform 0.3s, box-shadow 0.3s;
+}
+
+/* 10. Nicer cards */
+.card {
+  padding: 16px;
+  text-align: left;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+/* A soft panel behind each picture */
+.card-image {
+  display: grid;
+  place-items: center;
+  height: 160px;
+  border-radius: 10px;
+  background: var(--bg);
+  overflow: hidden;
+  transition: background-color 0.4s, font-size 0.3s;
+}
+
+/* The picture grows when you hover over the card */
+.card-image {
+  font-size: 80px;
+}
+
+.card h2 {
+  margin: 16px 0 4px;
+  font-size: 1.2rem;
+}
+
+.card p {
+  margin: 0 0 16px;
+  opacity: 0.8;
+}
+
+.price {
+  font-size: 1.3rem;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card:hover .card-image {
+  font-size: 96px;
+}
